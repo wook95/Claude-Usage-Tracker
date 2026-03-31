@@ -107,8 +107,9 @@ final class BorderlessSettingsWindow: NSWindow {
     override init(contentRect: NSRect, styleMask: NSWindow.StyleMask,
                   backing: NSWindow.BackingStoreType, defer flag: Bool) {
         super.init(contentRect: contentRect,
-                   styleMask: [.borderless, .miniaturizable],
+                   styleMask: [.borderless, .miniaturizable, .resizable],
                    backing: backing, defer: flag)
+        minSize = NSSize(width: contentRect.width, height: 600)
         isOpaque = false
         backgroundColor = .clear
         hasShadow = true
@@ -309,7 +310,7 @@ struct SettingsView: View {
                     : Color.white.opacity(0.3)
             )
         }
-        .frame(minWidth: 720, maxWidth: 720, maxHeight: .infinity)
+        .frame(minWidth: 720, maxWidth: 720, minHeight: 600, maxHeight: .infinity)
         .background(SettingsBackground())
     }
 }
